@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francisco Plaza · The Line</title>
+<meta name="description" content="Francisco Plaza González — Automation Software Engineer × AI Integration. Pharma packaging machines, PLC/motion, SCADA and AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23ffd400%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22%23d0000a%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CzWBpbsP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CvJXTX0R.css">
+</head>
+<body>
+<div id="preloader" class="preloader" aria-live="polite">
+  <div class="pl-screen">
+    <div class="pl-head"><span>F.PLAZA · PLC</span><span id="pl-pct">0%</span></div>
+    <pre id="pl-log" class="pl-log"></pre>
+    <div class="pl-bar"><i id="pl-bar"></i></div>
+    <p class="pl-hello" data-i18n="pl_hello">Hola · Hallo · Hello</p>
+    <div class="pl-enter" id="pl-enter" hidden>
+      <button class="btn" id="enter-sound" data-i18n="pl_sound">Enter with sound</button>
+      <button class="btn ghost" id="enter-mute" data-i18n="pl_mute">Enter without sound</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="gl" class="gl" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="hmi">
+  <a class="hmi-brand" href="#top" data-go="top">F.PLAZA</a>
+  <nav class="hmi-nav" aria-label="Chapters">
+    <button data-go="formado" data-i18n="ch1">FORMING</button>
+    <button data-go="llenado" data-i18n="ch2">FILLING</button>
+    <button data-go="sellado" data-i18n="ch3">SEALING</button>
+    <button data-go="contact" data-i18n="nav_contact">Contact</button>
+  </nav>
+  <div class="hmi-tags" aria-live="polite">
+    <span class="tag"><i class="led" id="hmi-led"></i><b id="hmi-state">BOOTING</b></span>
+    <span class="tag"><span data-i18n="hmi_countries">Countries</span> <b id="hmi-count">0/15</b></span>
+    <span class="tag hide-sm"><span data-i18n="hmi_status">Status</span> <b class="ok" data-i18n="hmi_available">AVAILABLE</b></span>
+    <span class="tag hide-sm hide-md mono" id="hmi-clock">00:00:00</span>
+  </div>
+  <div class="hmi-right">
+    <button class="btn small" data-open-recruiter data-i18n="btn_recruiter">CV in 30 seconds</button>
+    <button class="tag snd mono" id="btn-sound" aria-pressed="false">SOUND OFF</button>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="de">DE</button><button data-lang="en">EN</button><button data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero-pills" id="hero-pills" aria-hidden="true"></div>
+    <h1 class="hero-name"><span>Francisco</span> <span>Plaza González</span></h1>
+    <p class="hero-role">Automation Software Engineer <b>×</b> AI Integration</p>
+    <p class="hero-sub" data-i18n="hero_sub"></p>
+    <div class="hero-cta">
+      <button class="btn" id="btn-start" data-i18n="btn_start">Start</button>
+      <button class="btn ghost" data-open-recruiter data-i18n="btn_recruiter">CV in 30 seconds</button>
+    </div>
+    <p class="hint"><span data-i18n="hero_hint"></span> <span class="hint-sep">·</span> <span data-i18n="drag_hint"></span></p>
+  </section>
+
+  <section class="chapter ch-formado" id="formado" data-station="1">
+    <div class="ch-inner">
+      <p class="station mono">STATION 01</p>
+      <h2 class="ch-title" data-i18n="ch1">FORMING</h2>
+      <div class="ch-text">
+        <p data-i18n="f_p1"></p>
+        <p data-i18n="f_p2"></p>
+        <p class="strong" data-i18n="f_p3"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ch-llenado" id="llenado" data-station="2">
+    <div class="ch-inner">
+      <p class="station mono">STATION 02</p>
+      <h2 class="ch-title" data-i18n="ch2">FILLING</h2>
+      <div class="ch-split">
+        <div class="ch-text">
+          <p data-i18n="l_p1"></p>
+          <p data-i18n="l_p2"></p>
+          <p data-i18n="l_p3"></p>
+          <p class="strong" data-i18n="l_p4"></p>
+        </div>
+        <figure class="photo">
+          <img src="img/fran-machine.jpg" alt="Francisco Plaza explaining a packaging machine" loading="lazy" width="1400" height="1050">
+          <figcaption class="mono">FAT · FACTORY ACCEPTANCE TEST</figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div><strong>11</strong><span data-i18n="st_years"></span></div>
+        <div><strong>15+</strong><span data-i18n="st_countries"></span></div>
+        <div><strong>4</strong><span data-i18n="st_continents"></span></div>
+        <div><strong>0</strong><span data-i18n="st_running"></span></div>
+      </div>
+
+      <div class="globe-block">
+        <div class="globe-wrap"><canvas id="globe" class="globe-canvas" aria-hidden="true"></canvas><p class="hint" data-i18n="globe_hint"></p></div>
+        <div class="globe-side">
+          <h3 data-i18n="globe_title"></h3>
+          <p class="seal-count"><b id="seal-count">0</b>/15 <span data-i18n="globe_count"></span></p>
+          <div id="country-list" class="country-list"></div>
+        </div>
+      </div>
+
+      <div class="machines">
+        <h3 data-i18n="m_title"></h3>
+        <p class="muted" data-i18n="m_note"></p>
+        <div class="m-grid">
+          <div class="m-card"><h4 data-i18n="m_blister"></h4><div class="chips" id="m-blister"></div></div>
+          <div class="m-card"><h4 data-i18n="m_sealing"></h4><div class="chips" id="m-sealing"></div></div>
+        </div>
+        <p class="cab"><i class="bolt" aria-hidden="true"></i><span data-i18n="cab"></span></p>
+      </div>
+
+      <div class="folder" id="folder">
+        <button class="folder-tab" id="folder-btn" aria-expanded="false" aria-controls="folder-panel">
+          <span class="mono" data-i18n="fo_label">PROJECT_FILES / DO_NOT_OPEN</span>
+          <span class="folder-act" data-i18n="fo_open">Open</span>
+        </button>
+        <div class="folder-panel" id="folder-panel" hidden>
+          <p class="mono folder-title" data-i18n="fo_title"></p>
+          <blockquote><p class="q" data-i18n="fo_q1"></p><p class="orig">„Seine Arbeitsmoral und Einsatzbereitschaft sind immer herausragend.“</p></blockquote>
+          <blockquote><p class="q" data-i18n="fo_q2"></p><p class="orig">„Auch schwierigste Sachverhalte kann er jederzeit vollständig erfassen und immer zutreffend lösen.“</p></blockquote>
+          <blockquote><p class="q" data-i18n="fo_q3"></p><p class="orig">„Herr Plaza hat Projekte in zahlreichen Ländern und auf verschiedenen Kontinenten erfolgreich abgewickelt.“</p></blockquote>
+          <p class="muted small" data-i18n="fo_tr"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter ch-sellado" id="sellado" data-station="3">
+    <div class="ch-inner">
+      <p class="station mono">STATION 03</p>
+      <h2 class="ch-title" data-i18n="ch3">SEALING</h2>
+      <div class="ch-text">
+        <p data-i18n="s_p1"></p>
+        <p data-i18n="s_p2"></p>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="sk_title"></h3>
+        <div class="gauges" id="gauges"></div>
+      </div>
+      <p class="seek" data-i18n="s_seek"></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="blister-card">
+      <div class="foil">
+        <p class="mono foil-top">LOT 2007–2026 · F.PLAZA</p>
+        <p class="foil-name">Francisco Plaza González</p>
+        <p class="foil-role">Automation Software Engineer × AI Integration</p>
+        <p class="stamp mono" data-i18n="fin_seal">Released · 2026 · Status: Available</p>
+      </div>
+    </div>
+    <h2 data-i18n="contact_title">Let's talk.</h2>
+    <p class="muted" data-i18n="contact_text"></p>
+    <p class="mail">franvi@hotmail.com</p>
+    <div class="hero-cta">
+      <a class="btn" href="mailto:franvi@hotmail.com" data-i18n="btn_email">Send email</a>
+      <button class="btn ghost" id="btn-copy" data-i18n="btn_copy">Copy email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/francisco-vicente-plaza-gonzalez-13a93b105" target="_blank" rel="noopener" data-i18n="btn_linkedin">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>© 2026 Francisco Vicente Plaza González</span><span data-i18n="foot"></span></footer>
+
+<button class="estop" id="estop" data-i18n-aria="es_label" aria-label="Emergency stop" aria-pressed="false"><span class="estop-cap"></span></button>
+<div class="estop-overlay" id="estop-overlay" hidden role="alertdialog" aria-labelledby="es-title">
+  <div class="estop-box">
+    <p class="mono">ALARM 0001</p>
+    <h2 id="es-title" data-i18n="es_title">Emergency stop activated</h2>
+    <p data-i18n="es_text"></p>
+    <button class="btn" id="estop-reset" data-i18n="es_reset">Reset</button>
+  </div>
+</div>
+
+<dialog id="recruiter" class="recruiter" aria-labelledby="rc-h">
+  <div class="rc-top"><span class="mono" id="rc-h" data-i18n="rc_title">CV in 30 seconds</span>
+    <div><button class="btn small ghost" id="recruiter-print" data-i18n="rc_print">Print / PDF</button>
+    <button class="btn small" id="recruiter-close" data-i18n="rc_close">Close</button></div></div>
+  <div id="recruiter-body"></div>
+</dialog>
+
+</body>
+</html>
