@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-Dfkyt5Y4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BIZSHJ1b.css">
+  <script type="module" crossorigin src="./assets/index-D1Fwa7z6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DNWNyBKO.css">
 </head>
 <body>
 <div id="preloader" class="preloader" aria-live="polite">
@@ -61,6 +61,7 @@
     <div class="hero-cta">
       <button class="btn" id="btn-start" data-i18n="btn_start">Start</button>
       <button class="btn ghost" data-open-recruiter data-i18n="btn_recruiter">CV in 30 seconds</button>
+      <button class="btn ghost" data-open-story data-i18n="btn_story">▶ My story in 1 minute</button>
     </div>
     <p class="hint"><span data-i18n="hero_hint"></span> <span class="hint-sep">·</span> <span data-i18n="drag_hint"></span></p>
   </section>
@@ -207,6 +208,11 @@
     <button class="btn" id="estop-reset" data-i18n="es_reset">Reset</button>
   </div>
 </div>
+
+<dialog id="story" class="story" aria-label="Story">
+  <button class="btn small story-x" id="story-close" data-i18n="story_close">Close</button>
+  <div id="story-body"></div>
+</dialog>
 
 <dialog id="recruiter" class="recruiter" aria-labelledby="rc-h">
   <div class="rc-top"><span class="mono" id="rc-h" data-i18n="rc_title">CV in 30 seconds</span>
