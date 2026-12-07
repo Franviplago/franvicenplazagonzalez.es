@@ -1,0 +1,42 @@
+import { chromium } from 'playwright-core';
+const url = 'http://localhost:4173/';
+const out = '/tmp/shots';
+const launch = args => chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', ...args] });
+const errs = [];
+// 1) interactions with WebGL
+let b = await launch(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
+let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.on('pageerror', e => errs.push('A ' + e.message));
+await p.goto(url + '#es'); await p.click('#enter-mute'); await p.waitForTimeout(2500);
+await p.click('#estop'); await p.waitForTimeout(600);
+await p.screenshot({ path: out + '/estop.png' });
+const st = await p.textContent('#hmi-state');
+await p.keyboard.press('Enter'); await p.waitForTimeout(300);
+const st2 = await p.textContent('#hmi-state');
+console.log('estop state', st, '→ after Enter on reset', st2);
+await p.click('[data-open-recruiter] >> nth=0'); await p.waitForTimeout(500);
+await p.screenshot({ path: out + '/recruiter.png' });
+await p.keyboard.press('Escape');
+await p.evaluate(() => document.getElementById('llenado').scrollIntoView()); await p.waitForTimeout(400);
+await p.click('[data-code="FJ"]'); await p.click('[data-code="CN"]'); await p.waitForTimeout(1500);
+console.log('count', await p.textContent('#hmi-count'), await p.textContent('#seal-count'));
+await p.evaluate(() => document.querySelector('.globe-block').scrollIntoView({ block: 'center' })); await p.waitForTimeout(1500);
+await p.screenshot({ path: out + '/globe.png' });
+await b.close();
+// 2) no WebGL
+b = await launch(['--disable-3d-apis', '--disable-webgl']);
+p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+p.on('pageerror', e => errs.push('B ' + e.message));
+await p.goto(url + '#en'); await p.click('#enter-mute'); await p.waitForTimeout(1200);
+console.log('no-webgl class', await p.evaluate(() => document.documentElement.classList.contains('no-webgl')), 'state', await p.textContent('#hmi-state'));
+await p.screenshot({ path: out + '/nowebgl.png' });
+await b.close();
+// 3) reduced motion
+b = await launch(['--use-angle=swiftshader', '--enable-unsafe-swiftshader']);
+p = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+p.on('pageerror', e => errs.push('C ' + e.message));
+await p.goto(url + '#de'); await p.click('#enter-mute'); await p.waitForTimeout(1500);
+const vis = await p.evaluate(() => ['formado', 'llenado', 'sellado', 'contact'].every(id => { const e = document.getElementById(id); return e && getComputedStyle(e).visibility !== 'hidden' && e.offsetHeight > 100; }));
+console.log('reduced motion sections visible', vis, 'state', await p.textContent('#hmi-state'));
+await b.close();
+console.log('errors', JSON.stringify(errs));

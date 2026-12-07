@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 760 } });
+await p.goto('http://localhost:4173/?debug#es', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3500);
+await p.evaluate(() => document.getElementById('enter-mute')?.click()); await p.waitForTimeout(800);
+await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(2500);
+console.log(await p.evaluate(() => { const s = window.__scene; const c = s.camera; return { pos: c.position.toArray().map(v => +v.toFixed(2)), fieldVis: s.field.group.visible }; }));
+await p.evaluate(() => { document.querySelectorAll('main, section, header, footer, .hmi, .contact').forEach(e => e.style.visibility = 'hidden'); });
+await p.waitForTimeout(500);
+await p.screenshot({ path: '/tmp/field-raw.jpg', type: 'jpeg', quality: 75 });
+await b.close();

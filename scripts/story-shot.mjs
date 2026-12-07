@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+await p.goto('http://localhost:4173/#es', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2500);
+await p.screenshot({ path: '/tmp/hero.jpg', type: 'jpeg', quality: 70 });
+await p.evaluate(() => document.querySelector('[data-open-story]').click());
+await p.waitForTimeout(3000);
+await p.evaluate(() => { const v = document.querySelector('.story-video'); v.currentTime = 40; });
+await p.waitForTimeout(1500);
+console.log(await p.evaluate(() => { const v = document.querySelector('.story-video'); return { err: v.error?.code, ready: v.readyState, t: v.currentTime, tracks: [...v.textTracks].map(t => t.language + ':' + t.mode) }; }));
+await p.screenshot({ path: '/tmp/story.jpg', type: 'jpeg', quality: 70 });
+await b.close();

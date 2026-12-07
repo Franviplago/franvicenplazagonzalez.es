@@ -1,0 +1,12 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:4173/#es'); await p.click('#enter-mute'); await p.waitForTimeout(1500);
+await p.evaluate(() => document.querySelector('.globe-block').scrollIntoView({ block: 'center' })); await p.waitForTimeout(800);
+await p.click('[data-code="MX"]'); await p.waitForTimeout(1500);
+console.log('sealed', await p.getAttribute('[data-code="MX"]', 'aria-pressed'), 'hmi', await p.textContent('#hmi-count'));
+await p.screenshot({ path: '/tmp/shots/card.png' });
+await p.click('[data-code="MX"]'); await p.waitForTimeout(400);
+console.log('after 2nd click', await p.getAttribute('[data-code="MX"]', 'aria-pressed'), 'card visible', await p.isVisible('#country-card'), 'hmi', await p.textContent('#hmi-count'), 'errors', JSON.stringify(errs));
+await b.close();

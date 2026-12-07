@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:4173/#es'); await p.tap('#enter-mute'); await p.waitForTimeout(4000);
+console.log('coarse', await p.evaluate(() => matchMedia('(pointer: coarse)').matches), 'state', await p.textContent('#hmi-state'));
+const a = await p.screenshot(); await p.waitForTimeout(700); const c = await p.screenshot();
+let diff = 0; for (let i = 0; i < Math.min(a.length, c.length); i++) if (a[i] !== c[i]) diff++;
+console.log('bytes differing between frames', diff, 'errors', JSON.stringify(errs));
+await p.screenshot({ path: '/tmp/shots/mobile-running.png' });
+await b.close();
