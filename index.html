@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-6zgJBheX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-sqGFfOAF.css">
+  <script type="module" crossorigin src="./assets/index-CTwhElYl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DaNr6t6D.css">
 </head>
 <body>
 <div id="preloader" class="preloader" aria-live="polite">
@@ -38,6 +38,7 @@
 </div>
 
 <canvas id="gl" class="gl" aria-hidden="true"></canvas>
+<canvas id="swarm" class="swarm" aria-hidden="true"></canvas>
 <div class="veil" aria-hidden="true"></div>
 <div class="spot-veil" aria-hidden="true"></div>
 <div class="jump-flash" aria-hidden="true"></div>
@@ -59,7 +60,7 @@
   </div>
   <div class="hmi-right">
     <button class="btn small" data-open-recruiter data-i18n="btn_recruiter">CV in 30 seconds</button>
-    <button class="tag snd mono" id="btn-sound" aria-pressed="false">SOUND OFF</button>
+    <button class="tag snd" id="btn-sound" aria-pressed="false">Mute</button>
     <div class="lang" role="group" aria-label="Language">
       <button data-lang="de">DE</button><button data-lang="en">EN</button><button data-lang="es">ES</button>
     </div>
@@ -114,11 +115,17 @@
         </figure>
       </div>
 
-      <div class="stats" id="figures">
-        <div><strong>11</strong><span data-i18n="st_years">years automating pharma packaging</span></div>
-        <div><strong>17</strong><span data-i18n="st_countries">countries commissioned</span></div>
-        <div><strong>4</strong><span data-i18n="st_continents">continents</span></div>
-        <div><strong>0</strong><span data-i18n="st_running">machines left stopped</span></div>
+      <div class="glass figs" id="figures">
+        <div class="tabs" role="tablist" aria-label="Figures">
+          <button role="tab" data-fig="countries" aria-selected="true"><b>17</b> <span data-i18n="fg_countries">countries</span></button>
+          <button role="tab" data-fig="years" aria-selected="false"><b>11</b> <span data-i18n="fg_years">years</span></button>
+          <button role="tab" data-fig="continents" aria-selected="false"><b>4</b> <span data-i18n="fg_continents">continents</span></button>
+          <button role="tab" data-fig="stopped" aria-selected="false"><b>0</b> <span data-i18n="fg_stopped">machines stopped</span></button>
+        </div>
+        <div class="figs-body">
+          <div class="figs-text"><strong id="fig-num">17</strong><p id="fig-cap"></p></div>
+          <div class="figs-viz" id="fig-viz" aria-hidden="true"></div>
+        </div>
       </div>
 
       <div class="globe-block">
@@ -227,6 +234,35 @@
         <div class="skill"><h3 data-i18n="sk2_9t">I connect machines and data</h3><p data-i18n="sk2_9p">Modbus TCP, industrial Ethernet and SCADA. Now, AI applied to optimising production processes.</p></div>
       </div>
     </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wide-inner">
+      <p class="eyebrow mono" data-i18n="pr_k">Projects</p>
+      <h2 class="big-title" data-i18n="pr_t">What I build, in four tabs.</h2>
+      <div class="glass proj">
+        <div class="tabs" role="tablist" aria-label="Projects">
+          <button role="tab" data-proj="blister" aria-selected="true" data-i18n="pr_tab1">Blister machines</button>
+          <button role="tab" data-proj="upgrade" aria-selected="false" data-i18n="pr_tab2">PLC upgrades</button>
+          <button role="tab" data-proj="solar" aria-selected="false" data-i18n="pr_tab3">Irrigation &amp; solar</button>
+          <button role="tab" data-proj="ai" aria-selected="false" data-i18n="pr_tab4">AI</button>
+        </div>
+        <div class="proj-stage">
+          <div class="proj-viz" id="proj-viz" aria-hidden="true"></div>
+          <div class="proj-text"><h3 id="proj-title"></h3><p id="proj-text"></p><div class="spot-chips" id="proj-chips"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="career" id="career">
+    <div class="wide-inner">
+      <div class="career-head">
+        <div><p class="eyebrow mono" data-i18n="ca_k">Career</p><h2 class="big-title" data-i18n="ca_t">Every stage, one card.</h2></div>
+        <div class="car-nav"><button class="round" id="car-prev" aria-label="Previous">‹</button><button class="round" id="car-next" aria-label="Next">›</button></div>
+      </div>
+    </div>
+    <div class="car-track" id="car-track"></div>
   </section>
 
   <section class="contact" id="contact">
